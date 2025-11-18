@@ -1,0 +1,10 @@
+*.user
+*.vcxproj
+*.filters
+*.tlog
+*.idb
+*.recipe
+*.ilk
+*.log
+*.obj
+*.pdb

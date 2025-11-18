@@ -1,59 +1,35 @@
-﻿#include <Windows.h>
-#include <iostream>
+﻿#include<iostream>
+#include"change_mouse.h"
+#include"get_chinese_status.h"
 
-#define IMC_GETCONVERSIONMODE 0x001
+#define DELAY 50
 using namespace std;
 
-void getstatus()
-{
 
-	HWND win = GetForegroundWindow();
-    if (!win)
-    {
-        cout << "HWND失败！" << endl;
-        return;
-    }
 
-    HWND imewin = ImmGetDefaultIMEWnd(win);
-    if (!imewin)
-    {
-        cout << "imewin获取失败！" << endl;
-        return;
-    }
-
-    LRESULT status = SendMessage(imewin, WM_IME_CONTROL, (WPARAM)IMC_GETCONVERSIONMODE, 0);
-    
-    cout << "IME状态: " << status << endl;
-    if ((status & IME_CMODE_NATIVE) == 1)
-    {
-        cout << "中文" << endl;
-
-    }
-    else if((status & IME_CMODE_NATIVE) == 0)
-    {
-        cout << "英文" << endl;
-    }
-
-    DWORD win_id = GetWindowThreadProcessId(win, nullptr);
-    DWORD imewin_id = GetWindowThreadProcessId(imewin, nullptr);
-    cout << "win_id   : " << win_id << std::endl;
-    cout << "imewin_id: " << imewin_id << std::endl;
-
-    if (!win_id)
-    {
-        cout << "thread_id失败！" << endl;
-        return;
-    }
-
-}
 int main()
 {
+    SystemParametersInfo(SPI_SETCURSORS, 0, NULL, SPIF_SENDCHANGE);
     while (1)
     {
         
-        Sleep(2000);
+        Sleep(DELAY);
         system("cls");
-        getstatus();
-        //break;
+        int is_chinese= GetChineseStatus();
+
+        if (is_chinese==1)
+        {
+            ChangeMouse(1);
+            
+        }
+        else if (is_chinese==0)
+        {
+            ChangeMouse(0);
+        }
+        else
+        {
+            SystemParametersInfo(SPI_SETCURSORS, 0, NULL, SPIF_SENDCHANGE);
+            break;
+        }
     }
 }

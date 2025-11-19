@@ -1,14 +1,8 @@
 ﻿#include"tray_set.h"
 
-
 // 全局变量
 NOTIFYICONDATA g_trayData;
 HMENU g_trayMenu = NULL;
-
-
-
-
-
 
 //加载并设置图标
 bool SetTrayIconFromFile(HWND hwnd, const wchar_t* iconPath) 

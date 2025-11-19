@@ -7,13 +7,21 @@ struct CURSOR_FILE
     int cursorid;
 };
 
-vector<CURSOR_FILE> cursor_file_zn =
+vector<CURSOR_FILE> cursor_file_zh =
 {
-    {L"./chinese/32512_zn.ani",32512},//光标
-    {L"./chinese/32513_zn.ani",32513},//文本
-    {L"./chinese/32514_zn.ani",32514},//忙碌
-    {L"./chinese/32515_zn.ani",32515},//精确
-    {L"./chinese/32649_zn.ani",32649} //手势
+    {L"./chinese/32512_zh.ani",32512},//光标
+    {L"./chinese/32513_zh.ani",32513},//文本
+    {L"./chinese/32514_zh.ani",32514},//忙碌
+    {L"./chinese/32515_zh.ani",32515},//精确
+    {L"./chinese/32649_zh.ani",32649} //手势
+};
+vector<CURSOR_FILE> cursor_file_zh_cur =
+{
+    {L"./chinese/32512_zh.cur",32512},//光标
+    {L"./chinese/32513_zh.cur",32513},//文本
+    {L"./chinese/32514_zh.cur",32514},//忙碌
+    {L"./chinese/32515_zh.cur",32515},//精确
+    {L"./chinese/32649_zh.cur",32649} //手势
 };
 vector<CURSOR_FILE> cursor_file_en =
 {
@@ -23,6 +31,14 @@ vector<CURSOR_FILE> cursor_file_en =
     {L"./english/32515_en.ani",32515},//精确
     {L"./english/32649_en.ani",32649} //手势
 };
+vector<CURSOR_FILE> cursor_file_en_cur =
+{
+    {L"./english/32512_en.cur",32512},//光标
+    {L"./english/32513_en.cur",32513},//文本
+    {L"./english/32514_en.cur",32514},//忙碌
+    {L"./english/32515_en.cur",32515},//精确
+    {L"./english/32649_en.cur",32649} //手势
+};
 static int lastStatus = -1; // 上次状态
 
 
@@ -31,7 +47,7 @@ static int lastStatus = -1; // 上次状态
 // 加载cur或ani文件并替换系统光标零零零零LLLL
 bool LoadAndSetCursor(LPCWSTR curFileName, int cursorId)
 {
-    // 加载.cur文件
+    // 加载文件
     HCURSOR newCursor = LoadCursorFromFile(curFileName);
     if (!newCursor) 
     {
@@ -63,18 +79,26 @@ void ChangeMouse(int imeStatus)
     if (imeStatus == 1)
     {
         //中文
-        for (size_t i = 0; i < cursor_file_zn.size(); i++)
+        for (size_t i = 0; i < cursor_file_zh.size(); i++)
         {
-            LoadAndSetCursor(cursor_file_zn[i].filename, cursor_file_zn[i].cursorid); 
+            bool is_ani= LoadAndSetCursor(cursor_file_zh[i].filename, cursor_file_zh[i].cursorid);
+            if (!is_ani)
+            {
+                LoadAndSetCursor(cursor_file_zh_cur[i].filename, cursor_file_zh_cur[i].cursorid);
+            }
         }
         return;
     }
     else 
     {
         //英文
-        for (size_t j = 0; j < cursor_file_zn.size(); j++)
+        for (size_t j = 0; j < cursor_file_en.size(); j++)
         {
-            LoadAndSetCursor(cursor_file_en[j].filename, cursor_file_en[j].cursorid); 
+            bool is_ani= LoadAndSetCursor(cursor_file_en[j].filename, cursor_file_en[j].cursorid);
+            if (!is_ani)
+            {
+                LoadAndSetCursor(cursor_file_en_cur[j].filename, cursor_file_en_cur[j].cursorid);
+            }
         }
         return;
     }

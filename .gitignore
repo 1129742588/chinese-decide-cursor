@@ -8,3 +8,8 @@
 *.log
 *.obj
 *.pdb
+*.ani
+*.cur
+*.ico
+*.aps
+*.txt

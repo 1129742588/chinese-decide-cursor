@@ -7,9 +7,6 @@
 #define ID_TRAYICON 1001
 #define IDM_EXIT 1002
 
-
-void AddTrayIcon(HWND hwnd);
-
 bool SetTrayIconFromFile(HWND hwnd, const wchar_t* iconPath);
 
 void RemoveTrayIcon();

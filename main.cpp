@@ -8,20 +8,14 @@
 #define DELAY 50
 using namespace std;
 
-
 // 全局变量
 extern NOTIFYICONDATA g_trayData;
 extern HMENU g_trayMenu;
 atomic<bool> g_running{ true };
 
-
-
 //函数声明
 void run_one();
 void run_while();
-
-
-
 
 // 窗口过程
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) 
@@ -49,6 +43,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         if (LOWORD(wParam) == IDM_EXIT) 
         {
             g_running = false;  // 通知线程停止
+            RestoreMouse();
             Sleep(50);
             PostMessage(hwnd, WM_CLOSE, 0, 0);
         }
@@ -107,32 +102,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     return (int)msg.wParam;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void run_one()
 {
     Sleep(DELAY);
@@ -152,8 +121,6 @@ void run_one()
         SystemParametersInfo(SPI_SETCURSORS, 0, NULL, SPIF_SENDCHANGE);
     }
 }
-
-
 
 void run_while()
 {

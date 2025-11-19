@@ -10,6 +10,8 @@
 
 void AddTrayIcon(HWND hwnd);
 
+bool SetTrayIconFromFile(HWND hwnd, const wchar_t* iconPath);
+
 void RemoveTrayIcon();
 
 void CreateTrayMenu();

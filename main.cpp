@@ -30,7 +30,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
     {
     case WM_CREATE:
         // 初始化托盘
-        AddTrayIcon(hwnd);
+        SetTrayIconFromFile(hwnd,L"./ICO/ico.ico");
         CreateTrayMenu();
 
         // 在这里启动监测线程

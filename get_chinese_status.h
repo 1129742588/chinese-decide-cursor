@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include <Windows.h>
 #include <iostream>
 
 #define IMC_GETCONVERSIONMODE 0x001
 
-//º¯ÊıÉùÃ÷***************************************
-//»ñÈ¡¾Û½¹´°¿ÚÖĞ/Ó¢ÎÄ×´Ì¬
+//å‡½æ•°å£°æ˜***************************************
+//è·å–èšç„¦çª—å£ä¸­/è‹±æ–‡çŠ¶æ€
 int GetChineseStatus();

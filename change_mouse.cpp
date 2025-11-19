@@ -1,4 +1,4 @@
-#include"change_mouse.h"
+ï»¿#include"change_mouse.h"
 using namespace std;
 
 struct CURSOR_FILE
@@ -9,76 +9,82 @@ struct CURSOR_FILE
 
 vector<CURSOR_FILE> cursor_file_zn =
 {
-    {L"./chinese/32512_zn.ani",32512},//¹â±ê
-    {L"./chinese/32513_zn.ani",32513},//ÎÄ±¾
-    {L"./chinese/32514_zn.ani",32514},//Ã¦Âµ
-    {L"./chinese/32515_zn.ani",32515},//¾«È·
-    {L"./chinese/32649_zn.ani",32649} //ÊÖÊÆ
+    {L"./chinese/32512_zn.ani",32512},//å…‰æ ‡
+    {L"./chinese/32513_zn.ani",32513},//æ–‡æœ¬
+    {L"./chinese/32514_zn.ani",32514},//å¿™ç¢Œ
+    {L"./chinese/32515_zn.ani",32515},//ç²¾ç¡®
+    {L"./chinese/32649_zn.ani",32649} //æ‰‹åŠ¿
 };
 vector<CURSOR_FILE> cursor_file_en =
 {
-    {L"./english/32512_en.ani",32512},//¹â±ê
-    {L"./english/32513_en.ani",32512},//ÎÄ±¾
-    {L"./english/32514_en.ani",32512},//Ã¦Âµ
-    {L"./english/32515_en.ani",32512},//¾«È·
-    {L"./english/32649_en.ani",32512}//ÊÖÊÆ
+    {L"./english/32512_en.ani",32512},//å…‰æ ‡
+    {L"./english/32513_en.ani",32513},//æ–‡æœ¬
+    {L"./english/32514_en.ani",32514},//å¿™ç¢Œ
+    {L"./english/32515_en.ani",32515},//ç²¾ç¡®
+    {L"./english/32649_en.ani",32649} //æ‰‹åŠ¿
 };
-static int lastStatus = -1; // ÉÏ´Î×´Ì¬
+static int lastStatus = -1; // ä¸Šæ¬¡çŠ¶æ€
 
 
 
 
-// ¼ÓÔØcur»òaniÎÄ¼ş²¢Ìæ»»ÏµÍ³¹â±ê
+// åŠ è½½curæˆ–aniæ–‡ä»¶å¹¶æ›¿æ¢ç³»ç»Ÿå…‰æ ‡é›¶é›¶é›¶é›¶LLLL
 bool LoadAndSetCursor(LPCWSTR curFileName, int cursorId)
 {
-    // ¼ÓÔØ.curÎÄ¼ş
+    // åŠ è½½.curæ–‡ä»¶
     HCURSOR newCursor = LoadCursorFromFile(curFileName);
     if (!newCursor) 
     {
-        //Ã»ÓĞ¶ÔÓ¦ÎÄ¼ş¾ÍÌø¹ı
+        //æ²¡æœ‰å¯¹åº”æ–‡ä»¶å°±è·³è¿‡
         return false;
     }
 
-    // Ìæ»»ÏµÍ³¹â±ê
+    // æ›¿æ¢ç³»ç»Ÿå…‰æ ‡
     if (!SetSystemCursor(newCursor, cursorId))
     {
-        int result = MessageBoxW(NULL, L"Ìæ»»ÏµÍ³¹â±êÊ§°Ü£¬¼´½«ÍË³ö£¡", L"¾¯¸æ", MB_OKCANCEL | MB_ICONWARNING);
+        int result = MessageBoxW(NULL, L"æ›¿æ¢ç³»ç»Ÿå…‰æ ‡å¤±è´¥ï¼Œå³å°†é€€å‡ºï¼", L"è­¦å‘Š", MB_OKCANCEL | MB_ICONWARNING);
         return false;
     }
 
     return true;
 }
 
-// ¸ù¾İIME×´Ì¬¸Ä±äÊó±êÑÕÉ«
+// æ ¹æ®IMEçŠ¶æ€æ”¹å˜é¼ æ ‡é¢œè‰²
 void ChangeMouse(int imeStatus)
 {
-    //ÅĞ¶Ï×´Ì¬ÊÇ·ñ¸üĞÂ
+    //åˆ¤æ–­çŠ¶æ€æ˜¯å¦æ›´æ–°
     if (lastStatus == imeStatus)
     {
         return;
     }
     lastStatus = imeStatus;
 
-    //¸ù¾İ×´Ì¬µ÷ÓÃĞŞ¸ÄÊó±êº¯Êı
+    //æ ¹æ®çŠ¶æ€è°ƒç”¨ä¿®æ”¹é¼ æ ‡å‡½æ•°
     if (imeStatus == 1)
     {
-        //ÖĞÎÄ
+        //ä¸­æ–‡
         for (size_t i = 0; i < cursor_file_zn.size(); i++)
         {
             LoadAndSetCursor(cursor_file_zn[i].filename, cursor_file_zn[i].cursorid); 
-            return;
         }
+        return;
     }
     else 
     {
-        //Ó¢ÎÄ
-        for (size_t i = 0; i < cursor_file_zn.size(); i++)
+        //è‹±æ–‡
+        for (size_t j = 0; j < cursor_file_zn.size(); j++)
         {
-            LoadAndSetCursor(cursor_file_en[i].filename, cursor_file_en[i].cursorid); 
-            return;
+            LoadAndSetCursor(cursor_file_en[j].filename, cursor_file_en[j].cursorid); 
         }
+        return;
     }
 
-    int result = MessageBoxW(NULL, L"¸Ä±äÊó±êÑÕÉ«³ö´í£¬¼´½«ÍË³ö£¡", L"¾¯¸æ", MB_OKCANCEL | MB_ICONWARNING);
+    int result = MessageBoxW(NULL, L"æ”¹å˜é¼ æ ‡é¢œè‰²å‡ºé”™ï¼Œå³å°†é€€å‡ºï¼", L"è­¦å‘Š", MB_OKCANCEL | MB_ICONWARNING);
 
 }
+
+void RestoreMouse()
+{
+    SystemParametersInfo(SPI_SETCURSORS, 0, NULL, SPIF_SENDCHANGE);
+}
+

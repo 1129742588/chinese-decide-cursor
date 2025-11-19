@@ -1,35 +1,35 @@
-#include"get_chinese_status.h"
+ï»¿#include"get_chinese_status.h"
 using namespace std;
-//»ñÈ¡ÖĞÓ¢ÎÄ×´Ì¬
+//è·å–ä¸­è‹±æ–‡çŠ¶æ€
 int GetChineseStatus()
 {
     int is_chinese = 0;
     HWND win = GetForegroundWindow();
     if (!win)
     {
-        int result = MessageBoxW(NULL,L"»ñÈ¡¾Û½¹HWNDÊ§°Ü£¬¼´½«ÍË³ö£¡",L"¾¯¸æ",MB_OKCANCEL | MB_ICONWARNING);
-        return -1;
+     //   int result = MessageBoxW(NULL,L"è·å–èšç„¦HWNDå¤±è´¥ï¼Œå³å°†é€€å‡ºï¼",L"è­¦å‘Š",MB_OKCANCEL | MB_ICONWARNING);
+        return 0;
     }
 
     HWND imewin = ImmGetDefaultIMEWnd(win);
     if (!imewin)
     {
-        int result = MessageBoxW(NULL, L"»ñÈ¡¾Û½¹ImmHWNDÊ§°Ü£¬¼´½«ÍË³ö£¡", L"¾¯¸æ", MB_OKCANCEL | MB_ICONWARNING);
+        int result = MessageBoxW(NULL, L"è·å–èšç„¦ImmHWNDå¤±è´¥ï¼Œå³å°†é€€å‡ºï¼", L"è­¦å‘Š", MB_OKCANCEL | MB_ICONWARNING);
         return -1;
     }
 
     LRESULT status = SendMessage(imewin, WM_IME_CONTROL, (WPARAM)IMC_GETCONVERSIONMODE, 0);
     if ((status & IME_CMODE_NATIVE) == 1)
     {
-        //cout << "ÖĞÎÄ" << endl;
+        //cout << "ä¸­æ–‡" << endl;
         is_chinese = 1;
     }
     else if ((status & IME_CMODE_NATIVE) == 0)
     {
-        //cout << "Ó¢ÎÄ" << endl;
+        //cout << "è‹±æ–‡" << endl;
         is_chinese = 0;
     }
-    //½áÊø
+    //ç»“æŸ
     return is_chinese;
 
 }

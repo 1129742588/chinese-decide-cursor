@@ -1,11 +1,14 @@
-#pragma once
+ï»¿#pragma once
 #include <Windows.h>
 #include <iostream>
 #include<vector>
 
 
-//¼ÓÔØÊó±êÑùÊ½²¢Ìæ»»
+//åŠ è½½é¼ æ ‡æ ·å¼å¹¶æ›¿æ¢
 bool LoadAndSetCursor(LPCWSTR curFileName, int cursorId);
 
-//Ìæ»»º¯Êı
+//æ›¿æ¢å‡½æ•°
 void ChangeMouse(int imeStatus);
+
+//æ¢å¤é¼ æ ‡
+void RestoreMouse();

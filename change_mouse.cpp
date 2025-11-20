@@ -58,8 +58,8 @@ bool LoadAndSetCursor(LPCWSTR curFileName, int cursorId)
     // 替换系统光标
     if (!SetSystemCursor(newCursor, cursorId))
     {
-        int result = MessageBoxW(NULL, L"替换系统光标失败，即将退出！", L"警告", MB_OKCANCEL | MB_ICONWARNING);
-        return false;
+        //int result = MessageBoxW(NULL, L"替换系统光标失败，即将退出！", L"警告", MB_OKCANCEL | MB_ICONWARNING);
+        return true;
     }
 
     return true;

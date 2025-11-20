@@ -14,8 +14,8 @@ int GetChineseStatus()
     HWND imewin = ImmGetDefaultIMEWnd(win);
     if (!imewin)
     {
-        int result = MessageBoxW(NULL, L"获取聚焦ImmHWND失败，即将退出！", L"警告", MB_OKCANCEL | MB_ICONWARNING);
-        return -1;
+        //int result = MessageBoxW(NULL, L"获取聚焦ImmHWND失败，即将退出！", L"警告", MB_OKCANCEL | MB_ICONWARNING);
+        return 1;
     }
 
     LRESULT status = SendMessage(imewin, WM_IME_CONTROL, (WPARAM)IMC_GETCONVERSIONMODE, 0);
